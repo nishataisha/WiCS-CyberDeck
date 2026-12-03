@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 import os, shutil, subprocess, tempfile
 import threading
 import time
@@ -251,3 +252,6 @@ def stop():
 
 if __name__ == "__main__":
     app.run(debug=False, use_reloader=False)
+=======
+# this is where a majority of the scripting will go
+>>>>>>> Stashed changes
