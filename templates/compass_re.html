@@ -386,38 +386,6 @@
     const directionText = document.getElementById("direction");
     const slider = document.getElementById("angleSlider");
     const degreeDisplay = document.getElementById("degreeDisplay");
-    const tickMarks = document.getElementById("tickMarks");
-
-    // Create decorative compass markings
-    for (let angle = 0; angle < 360; angle += 5) {
-      const tick = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "line"
-      );
-
-      tick.setAttribute("x1", "150");
-      tick.setAttribute("y1", "43");
-      tick.setAttribute("x2", "150");
-
-      tick.setAttribute(
-        "y2",
-        angle % 30 === 0 ? "58" : "49"
-      );
-
-      tick.setAttribute("stroke", "#594226");
-
-      tick.setAttribute(
-        "stroke-width",
-        angle % 30 === 0 ? "2" : "0.8"
-      );
-
-      tick.setAttribute(
-        "transform",
-        `rotate(${angle} 150 150)`
-      );
-
-      tickMarks.appendChild(tick);
-    }
 
     // Convert degrees into compass directions
     function getDirection(degrees) {
@@ -431,13 +399,9 @@
       return directions[index];
     }
 
-    // Rotate the needle and update the heading
+    // Rotate the needle and update the text
     function updateCompass(degrees) {
       degrees = Number(degrees);
-
-      if (!Number.isFinite(degrees)) return;
-
-      degrees = ((degrees % 360) + 360) % 360;
 
       needle.style.transform = `rotate(${degrees}deg)`;
 
@@ -455,6 +419,5 @@
     // Set the starting direction
     updateCompass(0);
   </script>
-
 </body>
 </html>
