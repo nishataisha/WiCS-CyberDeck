@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,113 +13,120 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: #101810;
-      color: #a5e8a5;
-      font-family: Arial, sans-serif;
+      color: #302315;
+      font-family: Impact, "Arial Narrow", sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
+
+      /* Vintage parchment background */
+      background-color: #d8ba87;
+      background-image:
+        radial-gradient(
+          ellipse at 25% 20%,
+          #f1dcb0 0%,
+          transparent 60%
+        ),
+        radial-gradient(
+          ellipse at 90% 80%,
+          #936b37 0%,
+          transparent 65%
+        );
+    }
+
+    .paper-texture {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.25;
+      pointer-events: none;
+      mix-blend-mode: multiply;
     }
 
     .container {
+      position: relative;
       width: 100%;
-      max-width: 500px;
-      padding: 30px;
+      max-width: 600px;
+      padding: 25px;
       text-align: center;
     }
 
     h1 {
-      color: #b6ffb6;
-      letter-spacing: 3px;
-      font-size: 26px;
+      color: #17120c;
+      letter-spacing: 2px;
+      font-size: clamp(32px, 6vw, 48px);
+      margin: 0;
+      font-weight: 900;
     }
 
     .status {
-      color: #8aab8a;
-      font-size: 13px;
-      margin-bottom: 30px;
+      color: #302315;
+      font-size: 17px;
+      letter-spacing: 2px;
+      margin: 8px 0 20px;
     }
 
+    /* Vintage compass rose */
     .compass {
-      width: 280px;
-      height: 280px;
-      border: 4px solid #73b573;
-      border-radius: 50%;
-      background: #1b291b;
       position: relative;
-      margin: 30px auto;
-      box-shadow: 0 0 25px #234d23;
+      width: min(300px, 80vw);
+      aspect-ratio: 1;
+      margin: 15px auto;
     }
 
-    .label {
-      position: absolute;
-      font-size: 22px;
-      font-weight: bold;
-      color: #b6ffb6;
+    .compass-rose {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
-    .north {
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: #ff6666;
-    }
-
-    .south {
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    .east {
-      right: 15px;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    .west {
-      left: 15px;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
+    /* Rotating compass needle */
     .needle {
       position: absolute;
-      width: 20px;
-      height: 180px;
-      top: 46px;
-      left: 126px;
+      inset: 0;
       transform: rotate(0deg);
-      transition: transform 0.3s ease;
+      transform-origin: 50% 50%;
+      transition: transform 0.2s ease;
+      pointer-events: none;
     }
 
     .needle-north {
-      width: 0;
-      height: 0;
-      border-left: 10px solid transparent;
-      border-right: 10px solid transparent;
-      border-bottom: 90px solid #ff5555;
       position: absolute;
-      top: 0;
-      transform: rotate;
+      width: 4%;
+      height: 29%;
+      top: 21%;
+      left: 48%;
+      background: #c51c16;
+
+      clip-path: polygon(
+        50% 0%,
+        100% 100%,
+        0% 100%
+      );
     }
 
     .needle-south {
-      width: 0;
-      height: 0;
-      border-left: 10px solid transparent;
-      border-right: 10px solid transparent;
-      border-top: 90px solid #dddddd;
       position: absolute;
-      bottom: 0;
+      width: 4%;
+      height: 29%;
+      bottom: 21%;
+      left: 48%;
+      background: #fff7e6;
+
+      clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        50% 100%
+      );
     }
 
     .center-dot {
       position: absolute;
-      width: 18px;
-      height: 18px;
-      background: #b6ffb6;
-      border: 3px solid #101810;
+      width: 13px;
+      height: 13px;
+      border: 2px solid #59422b;
+      background: #c4a878;
       border-radius: 50%;
       top: 50%;
       left: 50%;
@@ -129,60 +135,216 @@
     }
 
     .reading {
-      margin-top: 30px;
-      font-size: 34px;
+      margin-top: 15px;
+      font-size: 32px;
       font-weight: bold;
-      color: #b6ffb6;
+      letter-spacing: 2px;
+      color: #17120c;
     }
 
     .subtitle {
-      font-size: 13px;
-      color: #8aab8a;
-      margin-top: 10px;
+      font-size: 17px;
+      color: #302315;
+      letter-spacing: 2px;
+      margin-top: 8px;
     }
 
-    .slider-container {
-      margin-top: 35px;
-      padding: 20px;
-      border: 1px solid #345534;
-      border-radius: 10px;
-      background: #172417;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      margin-top: 20px;
-      accent-color: #80d080;
-      cursor: pointer;
-    }
-
-    .slider-label {
-      font-size: 14px;
-      color: #b6ffb6;
-    }
 
     .footer {
-      margin-top: 30px;
-      font-size: 12px;
-      color: #708970;
+      margin-top: 15px;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: #654d30;
+      font-family: Arial, sans-serif;
     }
+
+    .sensor-status {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: #7a2a14;
+      margin: 10px 0 0;
+    }
+
+    .sensor-status.live {
+      color: #2f5a1e;
+    }
+
   </style>
 </head>
 
 <body>
 
+  <!-- Offline parchment texture -->
+  <svg class="paper-texture"
+       xmlns="http://www.w3.org/2000/svg"
+       aria-hidden="true">
+
+    <filter id="paperNoise">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.35 0.08"
+        numOctaves="4"
+        stitchTiles="stitch"
+      />
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+
+    <rect width="100%"
+          height="100%"
+          filter="url(#paperNoise)"/>
+
+  </svg>
+
   <div class="container">
 
-    <h1>DIGITAL COMPASS</h1>
-    <p class="status">CYBERDECK NAVIGATION SYSTEM</p>
+    <h1 class = "text">DIGITAL COMPASS</h1>
+
+    <p class="status">
+      CYBERDECK NAVIGATION SYSTEM
+    </p>
 
     <div class="compass">
 
-      <span class="label north">N</span>
-      <span class="label south">S</span>
-      <span class="label east">E</span>
-      <span class="label west">W</span>
+      <!-- Antique compass rose -->
+      <svg class="compass-rose"
+           viewBox="0 0 300 300"
+           xmlns="http://www.w3.org/2000/svg"
+           aria-label="Vintage compass rose">
 
+        <!-- Decorative circular borders -->
+        <circle cx="150" cy="150" r="119"
+                fill="none" stroke="#594226"
+                stroke-width="1"/>
+
+        <circle cx="150" cy="150" r="115"
+                fill="none" stroke="#594226"
+                stroke-width="2"/>
+
+        <circle cx="150" cy="150" r="108"
+                fill="none" stroke="#594226"
+                stroke-width="5"/>
+
+        <circle cx="150" cy="150" r="101"
+                fill="none" stroke="#594226"
+                stroke-width="1"/>
+
+        <circle cx="150" cy="150" r="87"
+                fill="none" stroke="#594226"
+                stroke-width="1"/>
+
+        <circle cx="150" cy="150" r="65"
+                fill="none" stroke="#594226"
+                stroke-width="0.8"/>
+
+        <!-- Degree markings added with JavaScript -->
+        <g id="tickMarks"></g>
+
+        <!-- Diagonal compass points -->
+        <g fill="#694e2b" stroke="#594226"
+           stroke-width="0.8">
+
+          <polygon points="150,150 91,91 131,139"/>
+
+          <polygon points="150,150 209,91 161,131"/>
+
+          <polygon points="150,150 209,209 169,161"/>
+
+          <polygon points="150,150 91,209 139,169"/>
+
+        </g>
+
+        <g fill="#c6a775" stroke="#594226"
+           stroke-width="0.8">
+
+          <polygon points="150,150 91,91 139,131"/>
+
+          <polygon points="150,150 209,91 169,139"/>
+
+          <polygon points="150,150 209,209 161,169"/>
+
+          <polygon points="150,150 91,209 131,161"/>
+
+        </g>
+
+        <!-- Main compass points -->
+        <g stroke="#594226" stroke-width="1">
+
+          <!-- North -->
+          <polygon
+            points="150,43 150,150 136,136"
+            fill="#45321c"/>
+
+          <polygon
+            points="150,43 164,136 150,150"
+            fill="#d7bd8d"/>
+
+          <!-- East -->
+          <polygon
+            points="257,150 150,150 164,136"
+            fill="#45321c"/>
+
+          <polygon
+            points="257,150 164,164 150,150"
+            fill="#d7bd8d"/>
+
+          <!-- South -->
+          <polygon
+            points="150,257 150,150 164,164"
+            fill="#45321c"/>
+
+          <polygon
+            points="150,257 136,164 150,150"
+            fill="#d7bd8d"/>
+
+          <!-- West -->
+          <polygon
+            points="43,150 150,150 136,164"
+            fill="#45321c"/>
+
+          <polygon
+            points="43,150 136,136 150,150"
+            fill="#d7bd8d"/>
+
+        </g>
+
+        <!-- Main direction labels -->
+        <g fill="#49351e"
+           font-family="Georgia, serif"
+           font-size="25"
+           font-weight="bold"
+           text-anchor="middle">
+
+          <text x="150" y="24">N</text>
+          <text x="150" y="293">S</text>
+          <text x="286" y="158">E</text>
+          <text x="14" y="158">W</text>
+
+        </g>
+
+        <!-- Diagonal direction labels -->
+        <g fill="#594226"
+           font-family="Georgia, serif"
+           font-size="10"
+           text-anchor="middle">
+
+          <text x="216" y="86"
+                transform="rotate(45 216 86)">NE</text>
+
+          <text x="216" y="221"
+                transform="rotate(-45 216 221)">SE</text>
+
+          <text x="84" y="221"
+                transform="rotate(45 84 221)">SW</text>
+
+          <text x="84" y="86"
+                transform="rotate(-45 84 86)">NW</text>
+
+        </g>
+
+      </svg>
+
+      <!-- Red and white rotating needle -->
       <div class="needle" id="needle">
         <div class="needle-north"></div>
         <div class="needle-south"></div>
@@ -192,74 +354,112 @@
 
     </div>
 
-    <div class="reading" id="direction">
-      N 0°
-    </div>
+
+    <div class="reading" id="direction">N 0°</div>
 
     <p class="subtitle">CURRENT HEADING</p>
 
-    <div class="slider-container">
+    <p class="sensor-status" id="sensorStatus">CONNECTING TO SENSOR…</p>
 
-      <label class="slider-label" for="angleSlider">
-        SIMULATED SENSOR READING
-      </label>
 
-      <input
-        type="range"
-        id="angleSlider"
-        min="0"
-        max="360"
-        value="0"
-        step="1"
-      >
-
-      <p id="degreeDisplay">0°</p>
-
-    </div>
-
-    <p class="footer">
-      WiCS CyberDeck | Compass Simulation Mode
-    </p>
+    <p class="footer" id="footer">WiCS CyberDeck | Compass</p>
 
   </div>
 
   <script>
+    const POLL_MS = 500;
+
     const needle = document.getElementById("needle");
     const directionText = document.getElementById("direction");
-    const slider = document.getElementById("angleSlider");
-    const degreeDisplay = document.getElementById("degreeDisplay");
+    const statusText = document.getElementById("sensorStatus");
+    const footer = document.getElementById("footer");
+    const tickMarks = document.getElementById("tickMarks");
 
-    // Convert degrees into compass directions
-    function getDirection(degrees) {
-      const directions = [
-        "N", "NE", "E", "SE",
-        "S", "SW", "W", "NW"
-      ];
-
-      const index = Math.round(degrees / 45) % 8;
-
-      return directions[index];
+    // Decorative degree markings
+    for (let angle = 0; angle < 360; angle += 5) {
+      const tick = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      tick.setAttribute("x1", "150");
+      tick.setAttribute("y1", "43");
+      tick.setAttribute("x2", "150");
+      tick.setAttribute("y2", angle % 30 === 0 ? "58" : "49");
+      tick.setAttribute("stroke", "#594226");
+      tick.setAttribute("stroke-width", angle % 30 === 0 ? "2" : "0.8");
+      tick.setAttribute("transform", `rotate(${angle} 150 150)`);
+      tickMarks.appendChild(tick);
     }
 
-    // Rotate the needle and update the text
+    function getDirection(degrees) {
+      const directions = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+      return directions[Math.round(degrees / 45) % 8];
+    }
+
+    // Keeps a running angle so the needle turns the short way
+    // (359° -> 1° moves 2°, instead of spinning all the way around).
+    let needleAngle = 0;
+
     function updateCompass(degrees) {
       degrees = Number(degrees);
+      if (!Number.isFinite(degrees)) return;
+      degrees = Math.round(((degrees % 360) + 360) % 360);
 
-      needle.style.transform = `rotate(${degrees}deg)`;
+      const current = ((needleAngle % 360) + 360) % 360;
+      let delta = degrees - current;
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+      needleAngle += delta;
+      needle.style.transform = `rotate(${needleAngle}deg)`;
 
-      const direction = getDirection(degrees);
-
-      directionText.textContent = `${direction} ${degrees}°`;
-      degreeDisplay.textContent = `${degrees}°`;
+      directionText.textContent = `${getDirection(degrees)} ${degrees}°`;
     }
 
-    // Fake sensor data controlled by the slider
-    slider.addEventListener("input", function () {
-      updateCompass(slider.value);
-    });
+    // mode: "live" (real sensor), "nosensor" (Flask up, no sensor), "offline" (no Flask)
+    let mode = null;
+    function setMode(newMode, message) {
+      statusText.textContent = message;
+      if (newMode === mode) return;
+      mode = newMode;
+      const live = mode === "live";
+      statusText.classList.toggle("live", live);
+      footer.textContent = live
+        ? "WiCS CyberDeck | Live Sensor"
+        : "WiCS CyberDeck | Compass Offline";
+    }
 
-    // Set the starting direction
+    async function readSensor() {
+      try {
+        const res = await fetch("/compass/heading", { cache: "no-store" });
+        if (res.status === 404) {
+          setMode("offline", "FLASK HAS NO /compass/heading. compass_bp IS NOT REGISTERED IN app.py");
+          setTimeout(readSensor, 2000);
+          return;
+        }
+        if (!res.ok) {
+          setMode("offline", `FLASK ERROR ${res.status}. CHECK THE FLASK TERMINAL`);
+          setTimeout(readSensor, 2000);
+          return;
+        }
+        const data = await res.json();
+
+        if (data.sensor && Number.isFinite(Number(data.heading))) {
+          setMode("live", "● LIVE SENSOR");
+          updateCompass(data.heading);
+        } else {
+          setMode("nosensor", "SENSOR NOT RESPONDING. CHECK WIRING / I2C ADDRESS");
+        }
+      } catch (err) {
+        setMode("offline", `CAN'T REACH FLASK AT ${location.host}. IS app.py RUNNING?`);
+        console.error("[Compass]", err);
+      }
+      setTimeout(readSensor, POLL_MS);   // next read only after this one finishes
+    }
+
     updateCompass(0);
+
+    if (location.protocol === "file:") {
+      setMode("offline", "OPENED AS A FILE. USE http://127.0.0.1:5000/compass");
+    } else {
+      readSensor();
+    }
   </script>
 
 </body>
